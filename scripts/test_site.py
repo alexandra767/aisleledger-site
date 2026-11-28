@@ -87,11 +87,12 @@ class SiteTests(unittest.TestCase):
         import sys
         sys.path.insert(0, os.path.join(SITE, "scripts"))
         import layout
+        help_json = json.load(open(HELP, encoding="utf-8"))
         for page in ("index.html", "privacy.html", "terms.html"):
             with self.subTest(page=page):
                 html = read(page)
                 self.assertIn("<!-- header -->", html)
-                self.assertEqual(layout.synced(page, html), html, "run python3 scripts/sync_layout.py")
+                self.assertEqual(layout.synced(page, html, help_json), html, "run python3 scripts/sync_layout.py")
 
     def test_no_fixed_widths_over_360px(self):
         css = read("site.css")

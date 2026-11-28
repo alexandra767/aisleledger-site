@@ -105,6 +105,7 @@ section { padding: 56px 0 8px; }
 }
 .store-btn b { font: 750 1.05rem var(--round); }
 .store-btn span { font-size: .8rem; opacity: .8; }
+.meta-line { color: var(--muted); font-size: .95rem; margin-top: 12px; }
 
 /* How it works: a real sequence, so it is numbered */
 .steps { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 20px; counter-reset: step; }

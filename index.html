@@ -1,39 +1,160 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AisleLedger — know your total before the register</title>
-<meta name="description" content="AisleLedger is a scan-as-you-shop cart total for iPhone: running total with tax, a personal price book per store, and sale alerts." />
-<meta name="robots" content="index,follow" />
-<style>
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; margin: 0; padding: 48px 16px; color: #2b2f2c; background: #f7faf8; line-height: 1.6; }
-  .container { max-width: 720px; margin: 0 auto; }
-  h1 { color: #0f8a4f; }
-  h2 { margin-top: 32px; color: #333; }
-  a { color: #0f8a4f; }
-  .meta { color: #777; font-size: 14px; }
-  nav { margin-bottom: 24px; font-size: 15px; }
-  nav a { margin-right: 16px; }
-  @media (prefers-color-scheme: dark) {
-    body { background: #121614; color: #e4e9e6; }
-    h2 { color: #f0f3f1; } .meta { color: #9aa39e; }
-    h1, a { color: #4fd18f; }
-  }
-</style>
+<meta name="description" content="Scan as you shop and AisleLedger adds up your cart with your state's sales tax, so the total at checkout is the one you expected. iPhone and Android.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="AisleLedger — know your total before the register">
+<meta property="og:description" content="Scan as you shop. Your running total includes sales tax, grocery rates and coupons.">
+<meta property="og:image" content="https://aisleledger.netlify.app/img/og.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="site.css">
 </head>
-<body><div class="container">
-<nav><a href="index.html">AisleLedger</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></nav>
+<body>
+<!-- header -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html"><img src="img/icon-64.png" alt="" width="32" height="32">AisleLedger</a>
+<nav class="site-nav" aria-label="Main"><a href="index.html#how">How it works</a><a href="index.html#pricing">Pricing</a><a href="support.html">Help</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+<!-- /header -->
 
-<h1>AisleLedger</h1>
-<p>Scan items as you shop and always know your total, including tax, before you reach the register.</p>
-<ul>
-  <li>Scan the barcode, then the shelf tag. The price is read on your phone.</li>
-  <li>Your running total includes sales tax. Grocery rates, tax-free stores and the commissary surcharge are all supported.</li>
-  <li>A personal price book remembers what things cost at each store, so the second trip is instant.</li>
-  <li>Sale prices are flagged, with what you're saving.</li>
-</ul>
-<p>Questions? <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+<main id="main">
 
-</div></body>
+<section class="hero">
+<div class="wrap">
+  <div>
+    <h1>Know your total before the register.</h1>
+    <p class="lede">Scan as you shop. AisleLedger adds up your cart with your state's sales tax, so the number at checkout is the one you expected.</p>
+    <div class="store-buttons">
+      <span class="store-btn"><b>App Store</b><span>Coming soon</span></span>
+      <span class="store-btn"><b>Google Play</b><span>Coming soon</span></span>
+    </div>
+    <p class="meta-line">Free for 7 days. No account, and no card to start.</p>
+  </div>
+  <div class="phone">
+    <img src="img/screen-cart.png" width="330" height="717" alt="AisleLedger cart at Corner Market: six items with prices, the running total and the sales tax line.">
+    <div class="tag" aria-hidden="true">
+      <span class="what">Your cart so far</span>
+      <span class="price" id="hero-total">$32.84</span>
+      <span class="unit">tax included</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="how">
+<div class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><div><h3>Scan the barcode</h3><p>Point the camera at a package. The item lands in your cart, named for you.</p></div></li>
+    <li><div><h3>Hold the camera on the shelf tag</h3><p>On a clear read the price goes in by itself. Deals like 2 for $5 wait for your tap.</p></div></li>
+    <li><div><h3>Watch the total</h3><p>Sales tax, lower grocery rates and coupons are counted as you go. At checkout, compare it with your receipt.</p></div></li>
+  </ol>
+</div>
+</section>
+
+<section id="features">
+<div class="wrap">
+  <h2>What it does</h2>
+  <div class="moments">
+    <div class="moment">
+      <h3>In the aisle</h3>
+      <ul>
+        <li><b>A running total with tax</b><span>Sales tax, lower grocery rates and tax-free items, counted item by item.</span></li>
+        <li><b>Items without a barcode</b><span>Bananas by weight, deli labels, and 3 for $5 deals.</span></li>
+        <li><b>A price book</b><span>What you paid for each item at each store, so the next trip fills in by itself.</span></li>
+        <li><b>Food or Not food</b><span>One tap tells it how to tax an item it doesn't know.</span></li>
+      </ul>
+    </div>
+    <div class="moment">
+      <h3>At the register</h3>
+      <ul>
+        <li><b>Coupons</b><span>Keep them with their photos. They come off the total at checkout.</span></li>
+        <li><b>Receipt check</b><span>Scan the receipt and see whether it matches what you expected.</span></li>
+        <li><b>A budget</b><span>Set one and see what's left as you shop.</span></li>
+      </ul>
+    </div>
+    <div class="moment">
+      <h3>At home</h3>
+      <ul>
+        <li><b>Pick your state</b><span>Its sales tax and grocery rates fill in. With location on, your phone works out the state itself.</span></li>
+        <li><b>A shopping list in aisle order</b><span>It learns the order you walk each store.</span></li>
+        <li><b>Every trip saved</b><span>What you spent and saved, store by store.</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="screens">
+    <figure><img src="img/screen-state.png" width="300" height="652" alt="New store form with Pennsylvania picked and its 6% sales tax and 0% grocery rate filled in."><figcaption>Pick your state</figcaption></figure>
+    <figure><img src="img/screen-pricebook.png" width="300" height="652" alt="Price book listing items with the last price paid at Corner Market."><figcaption>Your price book</figcaption></figure>
+    <figure><img src="img/screen-list.png" width="300" height="652" alt="Shopping list with four items in aisle order."><figcaption>List in aisle order</figcaption></figure>
+  </div>
+</div>
+</section>
+
+<section id="privacy">
+<div class="wrap">
+  <div class="promise">
+    <h2>Your shopping stays on your phone</h2>
+    <ul>
+      <li>No account and no sign-in.</li>
+      <li>Your stores, trips, prices and photos are kept on your phone, not on our servers.</li>
+      <li>Shelf tags, receipts and package text are read by the phone itself.</li>
+      <li>What does leave the phone: barcode numbers to look up product names, Kroger prices if you link a store, and anonymous usage counts you can turn off.</li>
+    </ul>
+    <p><a href="privacy.html">Read the privacy policy</a></p>
+  </div>
+</div>
+</section>
+
+<section id="pricing" class="pricing">
+<div class="wrap">
+  <h2>Pricing</h2>
+  <p>Try everything free for 7 days. No card needed to start.</p>
+  <div class="tags">
+    <div class="tag"><span class="what">Monthly</span><span class="price">$4.99</span><span class="unit">$4.99 a month</span></div>
+    <div class="tag"><span class="what">Yearly</span><span class="price">$29.99</span><span class="unit">$29.99 a year, which is $2.50 a month</span></div>
+  </div>
+  <p>Start free for 7 days, then pick monthly or yearly to keep shopping with it. Your trips, price book, Help and Export stay open either way. You pay through the App Store or Google Play and can cancel there anytime. Prices are in US dollars; the store shows yours in your currency.</p>
+</div>
+</section>
+
+<section id="questions">
+<div class="wrap">
+  <h2>Questions</h2>
+<!-- faq -->
+<div class="faq">
+<details><summary class="faq-q">How does the app know my tax rate?</summary><p>When you add a store, pick its state: the app fills in that state&#x27;s 2026 sales tax rate and its grocery rate (0% where groceries aren&#x27;t taxed). The table is built into the app — nothing is looked up. If the app already has your location (it asks once when you save a second store), it works out the state on the phone itself from a built-in map of state borders and shows, for example, Pennsylvania · from your location; your location isn&#x27;t sent anywhere for this. The borders are rough near state lines, so tap the State row to change it. Towns and counties often add a little on top, so type your receipt&#x27;s rate if you know it; otherwise your first receipt check corrects it. Not in the US? Pick Not in the US / type my own and type the rate. The app remembers the state you picked last for your next store, and it asks before replacing rates you already set.</p></details>
+<details><summary class="faq-q">What order do I scan in?</summary><p>Package first, then the shelf tag. 1) Scan the barcode on the package: the item lands in your cart. 2) Hold the camera on that item&#x27;s shelf tag until its price goes in (or tap Use $X). 3) Scan the next item&#x27;s barcode. Pointing at a shelf tag before the package adds nothing, because the tag only gives a price to an item that is already in your cart. If you moved on and an item still says price?, tap the orange price? on its row, then point at its tag.</p></details>
+<details><summary class="faq-q">How do I add bananas or deli items?</summary><p>Deli and meat packages whose label has the price in its barcode: just scan the label. The price goes in from the barcode, no shelf tag needed, as Deli item 12345 until you tap it and give it a name; the next package of it is known, and its prices build up in the price book. For everything else with no barcode, tap Add item next to Scan and type the name. For things sold by weight, turn on Sold by weight and type the weight and the price per lb from the scale or the tag: the cart shows 2.31 lb × $0.58/lb and adds the line price. For a deal like 3 for $5, turn on Deal, pick 3 and type 5.00: it adds exactly $5.00. Pick Grocery, Standard or No tax under Taxed as. Leave the price blank and it waits as price? like a scanned item. Type the same name next time and AisleLedger finds it with last time&#x27;s price; these items are never looked up online, and the receipt check can still match them by name.</p></details>
+<details><summary class="faq-q">Are my receipt and coupon photos uploaded?</summary><p>No. Photos stay on your phone, and shelf tags, receipts and package text are read on the phone itself. Only anonymous counts — like how many receipts were saved — are shared if usage statistics are on.</p></details>
+</div>
+<!-- /faq -->
+  <p><a href="support.html">All answers in Help</a></p>
+</div>
+</section>
+
+<section id="download">
+<div class="wrap">
+  <h2>Get AisleLedger</h2>
+  <p>For iPhone and Android. It's on its way to the App Store and Google Play.</p>
+  <div class="store-buttons">
+    <span class="store-btn"><b>App Store</b><span>Coming soon</span></span>
+    <span class="store-btn"><b>Google Play</b><span>Coming soon</span></span>
+  </div>
+</div>
+</section>
+
+</main>
+<!-- footer -->
+<footer class="site-footer"><div class="wrap">
+<span>© 2026 Andrew Titus</span>
+<nav aria-label="More"><a href="index.html">Home</a><a href="support.html">Help</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@gigledger.org">Contact</a></nav>
+</div></footer>
+<!-- /footer -->
+</body>
 </html>

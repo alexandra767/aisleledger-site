@@ -53,8 +53,27 @@ def footer():
 
 CURRENT = {"index.html": "", "support.html": "support.html", "privacy.html": "privacy.html", "terms.html": ""}
 
+# The home page's questions, answered with the app's own Help text (help.json).
+HOME_QUESTIONS = [
+    "How does the app know my tax rate?",
+    "What order do I scan in?",
+    "How do I add bananas or deli items?",
+    "Are my receipt and coupon photos uploaded?",
+]
 
-def synced(name, page):
-    """`page` with its header and footer regions replaced by the current ones."""
+
+def faq_block(help):
+    answers = {item["q"]: item["a"] for item in help["faq"] if not item.get("platform")}
+    rows = "".join(
+        f'<details><summary class="faq-q">{html.escape(q)}</summary><p>{html.escape(answers[q])}</p></details>\n'
+        for q in HOME_QUESTIONS)
+    return f'<!-- faq -->\n<div class="faq">\n{rows}</div>\n<!-- /faq -->'
+
+
+def synced(name, page, help=None):
+    """`page` with its header, footer (and, given help.json, home questions) regions replaced by the current ones."""
     page = re.sub(r"<!-- header -->.*?<!-- /header -->", lambda m: header(CURRENT.get(name, "")), page, flags=re.S)
-    return re.sub(r"<!-- footer -->.*?<!-- /footer -->", lambda m: footer(), page, flags=re.S)
+    page = re.sub(r"<!-- footer -->.*?<!-- /footer -->", lambda m: footer(), page, flags=re.S)
+    if help is not None:
+        page = re.sub(r"<!-- faq -->.*?<!-- /faq -->", lambda m: faq_block(help), page, flags=re.S)
+    return page
