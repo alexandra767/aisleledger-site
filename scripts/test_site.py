@@ -121,6 +121,16 @@ class HomeTests(unittest.TestCase):
         self.assertIn("Google Play", block)
         self.assertNotIn("href", block)
 
+    def test_try_it_early_has_both_tester_links(self):
+        block = re.search(r'<section id="try">(.*?)</section>', self.html, re.S)
+        self.assertIsNotNone(block, "no Try it early section")
+        block = block.group(1)
+        self.assertIn('href="https://testflight.apple.com/join/3YwdBN8G"', block)
+        self.assertIn('href="https://groups.google.com/g/aisleledger-testers"', block)
+        self.assertIn('href="https://play.google.com/apps/testing/com.alexandratitus.aisleledger"', block)
+        # Android needs two steps in this order: join the group, then opt in.
+        self.assertLess(block.index("groups.google.com"), block.index("play.google.com/apps/testing"))
+
     def test_home_questions_exist_in_help(self):
         faq = {item["q"] for item in json.load(open(HELP, encoding="utf-8"))["faq"]}
         asked = re.findall(r'<summary class="faq-q">([^<]+)</summary>', self.html)
