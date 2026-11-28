@@ -101,7 +101,7 @@ section { padding: 56px 0 8px; }
 .store-buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
 .store-btn {
   display: grid; gap: 0; padding: 10px 18px; border-radius: 12px;
-  border: 1.5px dashed var(--muted); color: var(--text); min-width: 170px;
+  border: 1.5px dashed var(--muted); color: var(--text); min-width: 150px;
 }
 .store-btn b { font: 750 1.05rem var(--round); }
 .store-btn span { font-size: .8rem; opacity: .8; }
