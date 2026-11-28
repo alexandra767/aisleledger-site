@@ -95,7 +95,7 @@ section { padding: 56px 0 8px; }
 .hero .lede { font-size: 1.2rem; color: var(--muted); max-width: 34ch; }
 .hero .phone { position: relative; justify-self: center; max-width: 330px; }
 .hero .phone img { border-radius: 36px; border: 1px solid var(--border); box-shadow: 0 18px 40px rgba(0, 0, 0, .18); }
-.hero .phone .tag { position: absolute; left: -28px; bottom: 56px; }
+.hero .phone .tag { position: absolute; bottom: 27%; display: none; }
 
 /* Store buttons (no links until each store approves the app) */
 .store-buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
@@ -172,6 +172,7 @@ main.wrap { padding-top: 40px; }
 
 @media (min-width: 820px) {
   .hero .wrap { grid-template-columns: 1.15fr .85fr; }
+  .hero .phone .tag { display: inline-grid; left: -120px; }
   .moments { grid-template-columns: repeat(3, 1fr); }
   .steps { grid-template-columns: repeat(3, 1fr); }
   .steps li { grid-template-columns: 1fr; }
