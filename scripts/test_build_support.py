@@ -44,6 +44,10 @@ class BuildSupportTests(unittest.TestCase):
     def test_help_search_has_empty_state(self):
         self.assertRegex(self.html, r'<p id="help-empty" class="help-empty" hidden>No answers match')
 
+    def test_quick_start_steps_keep_their_numbers_when_filtered(self):
+        for n in range(1, len(self.help["quickStart"]) + 1):
+            self.assertIn(f'<li class="help-item" value="{n}">', self.html)
+
     def test_help_uses_site_layout(self):
         import layout
         self.assertIn('<link rel="stylesheet" href="site.css">', self.html)

@@ -64,7 +64,8 @@ def render(help):
            f'<p id="help-empty" class="help-empty" hidden>No answers match. Try another word, or email '
            f'<a href="{mail}">{e(c["email"])}</a>.</p>']
     out += section("Quick start", ['<ol class="quick-start">'] + [
-        f'<li class="help-item"><strong>{e(s["title"])}.</strong> {e(s["detail"])}</li>' for s in help["quickStart"]] + ["</ol>"])
+        f'<li class="help-item" value="{n}"><strong>{e(s["title"])}.</strong> {e(s["detail"])}</li>'
+        for n, s in enumerate(help["quickStart"], 1)] + ["</ol>"])
     out += section("How it works", [
         f'<div class="help-item"><h3>{e(f["title"])}</h3><p>{e(f["body"])}</p></div>' for f in help["features"]])
     out += section("Subscription", [
