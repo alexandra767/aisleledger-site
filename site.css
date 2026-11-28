@@ -147,12 +147,12 @@ section { padding: 56px 0 8px; }
 
 /* Try it early: real links, so solid buttons (the dashed ones above are not links yet) */
 .try-grid { display: grid; gap: 20px; margin-top: 20px; }
-.try-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 24px; display: grid; align-content: start; }
+.try-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; }
 .try-card h3 { margin-bottom: 4px; }
 .try-card ol { margin: 0 0 18px; padding-left: 1.3em; }
 .try-card li { margin-bottom: 6px; }
 .try-btn {
-  justify-self: start; padding: 12px 22px; border-radius: 12px;
+  align-self: flex-start; margin-top: auto; padding: 12px 22px; border-radius: 12px;
   background: var(--btn); color: var(--btn-ink); text-decoration: none; font: 750 1.05rem var(--round);
 }
 .try-btn:hover { filter: brightness(1.08); }
